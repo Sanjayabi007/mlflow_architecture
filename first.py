@@ -9,6 +9,9 @@ import io
 from sklearn.model_selection import train_test_split
 import sys
 from sklearn.metrics import mean_squared_error,r2_score,mean_absolute_error
+import dagshub
+dagshub.init(repo_owner='Sanjayabi007', repo_name='mlflow_architecture', mlflow=True)
+
 
 dataset_source_url = "http://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv"
 df = pd.read_csv(dataset_source_url, sep=";",quotechar='"')
@@ -23,6 +26,10 @@ l1_ratio = sys.argv[1] if len(sys.argv) > 2 else 0.5
 with mlflow.start_run():
     lr = ElasticNetCV(l1_ratio = l1_ratio,random_state = 42)
     lr.fit(x_train,y_train)
+
+    mlflow.log_param('parameter name', 'value')
+    mlflow.log_metric('metric name', 1)
+
 
     prediction = lr.predict(x_test)
     signature = infer_signature(x_train,prediction)
