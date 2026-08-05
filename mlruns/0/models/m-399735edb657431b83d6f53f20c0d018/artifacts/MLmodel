@@ -1,0 +1,28 @@
+artifact_path: file:///C:/Users/t0154cd/Documents/Practice_project/MLflow/mlruns/0/models/m-399735edb657431b83d6f53f20c0d018/artifacts
+flavors:
+  python_function:
+    data: model.ubj
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.xgboost
+    python_version: 3.12.4
+  xgboost:
+    code: null
+    data: model.ubj
+    model_class: xgboost.sklearn.XGBClassifier
+    model_format: ubj
+    xgb_version: 3.4.0
+is_signature_from_type_hint: false
+mlflow_version: 3.15.1
+model_id: m-399735edb657431b83d6f53f20c0d018
+model_size_bytes: 369741
+model_uuid: m-399735edb657431b83d6f53f20c0d018
+prompts: null
+run_id: afc453d8ad7749a6bb54e9666f8aaf00
+signature:
+  inputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1, 30]}}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-08-05 16:06:09.039128'
