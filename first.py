@@ -37,8 +37,8 @@ with mlflow.start_run():
     (mse,rmse,mae,mape,r2_scores) = eval_matric(y_test,predict_value)
 
 
-    mlflow.log_param('alpha', 'alpha')
-    mlflow.log_param('l1_ratio', 'l1_ratio')
+    mlflow.log_param('alpha', alpha)
+    mlflow.log_param('l1_ratio', l1_ratio)
     mlflow.log_metric('mse', mse)
     mlflow.log_metric('rmse', rmse)
     mlflow.log_metric('mae', mae)
