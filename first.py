@@ -1,17 +1,23 @@
 import mlflow
 from mlflow.models import infer_signature
-from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
-from xgboost import XGBClassifier
-from sklearn.linear_model import ElasticNetCV
+from sklearn.linear_model import ElasticNet
 import pandas as pd
-import io
 from sklearn.model_selection import train_test_split
 import sys
-from sklearn.metrics import mean_squared_error,r2_score,mean_absolute_error
+from sklearn.metrics import mean_squared_error,r2_score,mean_absolute_error,mean_absolute_percentage_error
 import dagshub
+import numpy as np
+
 dagshub.init(repo_owner='Sanjayabi007', repo_name='mlflow_architecture', mlflow=True)
 
+def eval_matric(actual,predict) :
+    mse = mean_squared_error(actual,predict)
+    rmse = np.sqrt(mse)
+    mae = mean_absolute_error(actual,predict)
+    mape = mean_absolute_percentage_error(actual,predict)
+    r2_scores = r2_score(actual,predict)
+    return mse,rmse,mae,mape,r2_scores
 
 dataset_source_url = "http://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv"
 df = pd.read_csv(dataset_source_url, sep=";",quotechar='"')
@@ -24,11 +30,20 @@ alpha = sys.argv[0] if len(sys.argv) > 1 else 0.5
 l1_ratio = sys.argv[1] if len(sys.argv) > 2 else 0.5
 
 with mlflow.start_run():
-    lr = ElasticNetCV(l1_ratio = l1_ratio,random_state = 42)
+    lr = ElasticNet(alpha=alpha,l1_ratio = l1_ratio,random_state = 42)
     lr.fit(x_train,y_train)
+    predict_value = lr.predict(x_test)
 
-    mlflow.log_param('parameter name', 'value')
-    mlflow.log_metric('metric name', 1)
+    (mse,rmse,mae,mape,r2_scores) = eval_matric(y_test,predict_value)
+
+
+    mlflow.log_param('alpha', 'alpha')
+    mlflow.log_param('l1_ratio', 'l1_ratio')
+    mlflow.log_metric('mse', mse)
+    mlflow.log_metric('rmse', rmse)
+    mlflow.log_metric('mae', mae)
+    mlflow.log_metric('mape', mape)
+    mlflow.log_metric('r2_scores', r2_scores)
 
 
     prediction = lr.predict(x_test)
